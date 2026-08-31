@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>كتالوج الجملة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#14171F;
+    --ink-2:#1D2130;
+    --paper:#F3EFE8;
+    --paper-dim:#C9C3B6;
+    --brass:#B4924C;
+    --brass-soft:#8C7239;
+    --rust:#B4552F;
+    --line:rgba(243,239,232,0.14);
+    --radius:2px;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--ink);
+    color:var(--paper);
+    font-family:'Inter',sans-serif;
+    min-height:100vh;
+    line-height:1.5;
+  }
+  h1,h2,h3,.serif{
+    font-family:'Cormorant Garamond',serif;
+    font-weight:600;
+    letter-spacing:0.01em;
+  }
+  a{color:inherit;}
+  button{
+    font-family:inherit;
+    cursor:pointer;
+    border:none;
+    background:none;
+    color:inherit;
+  }
+  input,select,textarea{
+    font-family:inherit;
+    background:var(--ink-2);
+    border:1px solid var(--line);
+    color:var(--paper);
+    border-radius:var(--radius);
+    padding:8px 10px;
+    font-size:14px;
+  }
+  ::placeholder{color:var(--paper-dim);}
+
+  /* ---------- header ---------- */
+  header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(20,23,31,0.92);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+    display:flex;align-items:center;justify-content:space-between;
+    padding:14px 20px;
+  }
+  .brand-mark{display:flex;align-items:center;gap:10px;cursor:pointer;}
+  .brand-mark img{height:34px;width:auto;border-radius:1px;}
+  .brand-mark span{font-size:22px;}
+  .header-actions{display:flex;gap:10px;align-items:center;}
+  .btn{
+    padding:9px 16px;
+    border:1px solid var(--brass);
+    color:var(--brass);
+    border-radius:var(--radius);
+    font-size:13px;
+    letter-spacing:0.02em;
+    transition:background .15s,color .15s;
+  }
+  .btn:hover{background:var(--brass);color:var(--ink);}
+  .btn.filled{background:var(--brass);color:var(--ink);}
+  .btn.filled:hover{background:var(--brass-soft);}
+  .btn.small{padding:6px 11px;font-size:12px;}
+  .btn.danger{border-color:var(--rust);color:var(--rust);}
+  .btn.danger:hover{background:var(--rust);color:var(--paper);}
+  .admin-pill{
+    font-size:11px;background:var(--brass);color:var(--ink);
+    padding:3px 9px;border-radius:20px;letter-spacing:.03em;
+  }
+
+  main{max-width:1180px;margin:0 auto;padding:0 20px 80px;}
+
+  /* ---------- hero ---------- */
+  .hero{
+    display:flex;flex-direction:column;align-items:center;text-align:center;
+    padding:90px 20px 70px;
+    position:relative;
+  }
+  .hero-img-wrap{
+    width:100%;max-width:640px;aspect-ratio:16/9;
+    background:var(--ink-2);border:1px solid var(--line);
+    border-radius:var(--radius);overflow:hidden;margin-bottom:36px;
+  }
+  .hero-img-wrap img{width:100%;height:100%;object-fit:cover;display:block;}
+  .hero h1{font-size:52px;margin:0 0 14px;color:var(--paper);}
+  .hero p{color:var(--paper-dim);font-size:16px;max-width:480px;margin:0 0 30px;}
+
+  /* ---------- section title ---------- */
+  .section-head{
+    display:flex;align-items:baseline;justify-content:space-between;
+    margin:10px 0 24px;padding-bottom:12px;border-bottom:1px solid var(--line);
+  }
+  .section-head h2{font-size:28px;margin:0;}
+
+  /* ---------- collections grid ---------- */
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:22px;}
+  .coll-card{
+    cursor:pointer;border:1px solid var(--line);border-radius:var(--radius);
+    overflow:hidden;background:var(--ink-2);transition:border-color .15s;
+  }
+  .coll-card:hover{border-color:var(--brass);}
+  .coll-card .thumb{width:100%;aspect-ratio:4/5;background:#0000;overflow:hidden;}
+  .coll-card .thumb img{width:100%;height:100%;object-fit:cover;display:block;}
+  .coll-card .cap{padding:14px 14px 16px;}
+  .coll-card .cap h3{font-size:20px;margin:0;}
+  .coll-card .cap .count{color:var(--paper-dim);font-size:12px;margin-top:4px;}
+
+  /* ---------- collection layout ---------- */
+  .coll-layout{display:flex;gap:32px;align-items:flex-start;}
+  .sidebar{
+    width:190px;flex-shrink:0;position:sticky;top:80px;
+    display:flex;flex-direction:column;gap:2px;
+  }
+  .sidebar .cat-btn{
+    text-align:right;padding:9px 4px;font-size:14px;color:var(--paper-dim);
+    border-bottom:1px solid var(--line);
+  }
+  .sidebar .cat-btn.active,.sidebar .cat-btn:hover{color:var(--brass);}
+  .prod-grid{flex:1;display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:20px;}
+  .prod-card{
+    cursor:pointer;border:1px solid var(--line);border-radius:var(--radius);
+    overflow:hidden;background:var(--ink-2);transition:border-color .15s;
+    position:relative;
+  }
+  .prod-card:hover{border-color:var(--brass);}
+  .prod-card .thumb{width:100%;aspect-ratio:3/4;overflow:hidden;background:#0002;}
+  .prod-card .thumb img{width:100%;height:100%;object-fit:cover;display:block;}
+  .prod-card .cap{padding:11px 12px 13px;}
+  .prod-card .cap h4{font-size:16px;margin:0 0 5px;font-family:'Inter';font-weight:600;}
+  .price-row{display:flex;gap:8px;align-items:baseline;font-size:14px;}
+  .price-row .old{text-decoration:line-through;color:var(--paper-dim);font-size:12px;}
+  .price-row .now{color:var(--brass);font-weight:600;}
+  .prod-card .qty-tag{
+    position:absolute;top:8px;left:8px;background:rgba(20,23,31,0.85);
+    font-size:11px;padding:3px 8px;border-radius:20px;color:var(--paper-dim);
+  }
+
+  /* ---------- empty state ---------- */
+  .empty{
+    text-align:center;padding:60px 20px;color:var(--paper-dim);
+    border:1px dashed var(--line);border-radius:var(--radius);
+  }
+
+  /* ---------- modal ---------- */
+  .overlay{
+    position:fixed;inset:0;background:rgba(10,11,16,0.72);
+    display:flex;align-items:flex-start;justify-content:center;
+    padding:40px 16px;overflow-y:auto;z-index:100;
+  }
+  .modal{
+    background:var(--ink-2);border:1px solid var(--line);border-radius:var(--radius);
+    width:100%;max-width:880px;padding:28px;position:relative;
+  }
+  .modal-close{
+    position:absolute;top:16px;left:16px;font-size:22px;color:var(--paper-dim);
+    width:32px;height:32px;display:flex;align-items:center;justify-content:center;
+  }
+  .modal-close:hover{color:var(--paper);}
+
+  .pdp{display:flex;gap:32px;}
+  .pdp-gallery{width:340px;flex-shrink:0;}
+  .pdp-gallery .main-img{width:100%;aspect-ratio:3/4;background:#0003;border-radius:var(--radius);overflow:hidden;margin-bottom:10px;}
+  .pdp-gallery .main-img img{width:100%;height:100%;object-fit:cover;}
+  .thumb-row{display:flex;gap:8px;flex-wrap:wrap;}
+  .thumb-row img{width:56px;height:56px;object-fit:cover;border-radius:2px;cursor:pointer;border:1px solid var(--line);opacity:.6;}
+  .thumb-row img.active{opacity:1;border-color:var(--brass);}
+  .pdp-info{flex:1;min-width:0;}
+  .pdp-info h2{font-size:30px;margin:0 0 6px;}
+  .pdp-info .cat-tag{color:var(--brass);font-size:12px;letter-spacing:.04em;margin-bottom:16px;display:block;}
+  .pdp-price{display:flex;gap:12px;align-items:baseline;margin-bottom:18px;}
+  .pdp-price .old{text-decoration:line-through;color:var(--paper-dim);font-size:16px;}
+  .pdp-price .now{color:var(--brass);font-size:26px;font-weight:600;font-family:'Cormorant Garamond',serif;}
+  .pdp-row{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px;}
+  .pdp-row .label{width:110px;flex-shrink:0;color:var(--paper-dim);}
+  .chip-row{display:flex;gap:7px;flex-wrap:wrap;}
+  .chip{
+    border:1px solid var(--line);padding:4px 11px;border-radius:20px;font-size:12.5px;color:var(--paper);
+  }
+  .chip.color-chip{display:flex;align-items:center;gap:6px;}
+  .chip.remove{cursor:pointer;}
+  .chip.remove:after{content:'×';margin-right:4px;color:var(--rust);}
+
+  /* ---------- admin panel ---------- */
+  .admin-bar{
+    display:flex;gap:10px;margin-bottom:18px;flex-wrap:wrap;
+  }
+  .admin-form{
+    display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px;
+  }
+  .admin-form .full{grid-column:1/-1;}
+  .admin-form label{display:block;font-size:12px;color:var(--paper-dim);margin-bottom:5px;}
+  .admin-form input,.admin-form select,.admin-form textarea{width:100%;}
+  .admin-form textarea{min-height:56px;resize:vertical;}
+  .field-note{font-size:11px;color:var(--paper-dim);margin-top:4px;}
+
+  .admin-edit-btn{
+    position:absolute;top:8px;right:8px;background:rgba(20,23,31,0.85);
+    width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+    font-size:14px;
+  }
+  .admin-edit-btn:hover{background:var(--brass);color:var(--ink);}
+
+  .toast{
+    position:fixed;bottom:24px;right:50%;transform:translateX(50%);
+    background:var(--brass);color:var(--ink);padding:10px 20px;border-radius:20px;
+    font-size:13px;z-index:200;opacity:0;transition:opacity .25s;pointer-events:none;
+  }
+  .toast.show{opacity:1;}
+
+  .loading-screen{
+    display:flex;align-items:center;justify-content:center;height:60vh;color:var(--paper-dim);
+  }
+
+  @media(max-width:760px){
+    .coll-layout{flex-direction:column;}
+    .sidebar{position:static;width:100%;flex-direction:row;flex-wrap:wrap;gap:8px 16px;}
+    .sidebar .cat-btn{border-bottom:none;padding:4px 0;}
+    .pdp{flex-direction:column;}
+    .pdp-gallery{width:100%;}
+    .hero h1{font-size:36px;}
+    .admin-form{grid-template-columns:1fr;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand-mark" onclick="goHome()">
+    <img id="headerLogo" src="" alt="" style="display:none;">
+    <span class="serif" id="headerBrandName">البراند</span>
+  </div>
+  <div class="header-actions" id="headerActions"></div>
+</header>
+
+<main id="app">
+  <div class="loading-screen">عم نحمّل الكتالوج…</div>
+</main>
+
+<div id="modalRoot"></div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ================= DATA LAYER ================= */
+const STORAGE_KEY = 'catalog-data-v1';
+const ADMIN_PASSWORD = 'admin2026';
+
+const defaultData = {
+  brand: {
+    name: 'اسم البراند',
+    logo: '',
+    heroImage: '',
+    tagline: 'كوليكشن الجملة الجديد وصل. تصفح الموديلات وقرر شو بدك تطلب.'
+  },
+  collections: [
+    { id: 'c1', name: 'كوليكشن الشتاء 2026', image: '' }
+  ],
+  products: [
+    {
+      id: 'p1', collectionId: 'c1', name: 'موديل 101', category: 'جاكيت',
+      images: [], fabric: 'قطن مبطن بالفرو الصناعي',
+      price: 35, discountPrice: 28, quantity: 120,
+      sizes: ['S','M','L','XL'], colors: ['أسود','بيج']
+    }
+  ]
+};
+
+let state = {
+  isAdmin: false,
+  view: 'home',
+  currentCollectionId: null,
+  currentProductId: null,
+  activeCategory: 'الكل',
+  editingProductId: null,
+  editingCollectionId: null,
+  data: null
+};
+
+function uid(prefix){ return prefix + '_' + Math.random().toString(36).slice(2,9); }
+
+async function loadData(){
+  try{
+    const res = await window.storage.get(STORAGE_KEY, true);
+    state.data = JSON.parse(res.value);
+  }catch(e){
+    state.data = JSON.parse(JSON.stringify(defaultData));
+    await saveData(false);
+  }
+  render();
+}
+
+async function saveData(showToast){
+  try{
+    await window.storage.set(STORAGE_KEY, JSON.stringify(state.data), true);
+    if(showToast!==false) toast('تم الحفظ');
+  }catch(e){
+    toast('صار خطأ بالحفظ، جرب كمان مرة');
+  }
+}
+
+function toast(msg){
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'), 1800);
+}
+
+/* ================= NAVIGATION ================= */
+function goHome(){ state.view='home'; state.currentCollectionId=null; render(); window.scrollTo(0,0); }
+function goCollections(){ state.view='collections'; render(); window.scrollTo(0,0); }
+function openCollection(id){
+  state.view='collection'; state.currentCollectionId=id; state.activeCategory='الكل';
+  render(); window.scrollTo(0,0);
+}
+function openProduct(id){ state.currentProductId=id; renderModal(); }
+function closeModal(){ state.currentProductId=null; state.editingProductId=null; state.editingCollectionId=null; renderModal(); }
+
+/* ================= ADMIN ================= */
+function toggleAdminLogin(){
+  if(state.isAdmin){
+    state.isAdmin=false; renderHeader(); render();
+    return;
+  }
+  const pw = prompt('كلمة سر الأدمن:');
+  if(pw===ADMIN_PASSWORD){
+    state.isAdmin=true; toast('صرت أدمن'); renderHeader(); render();
+  }else if(pw!==null){
+    toast('كلمة السر غلط');
+  }
+}
+
+/* ================= RENDER: HEADER ================= */
+function renderHeader(){
+  const wrap = document.getElementById('headerActions');
+  const logo = document.getElementById('headerLogo');
+  const name = document.getElementById('headerBrandName');
+  name.textContent = state.data.brand.name || 'البراند';
+  if(state.data.brand.logo){ logo.src = state.data.brand.logo; logo.style.display='block'; }
+  else{ logo.style.display='none'; }
+
+  wrap.innerHTML = `
+    ${state.view!=='home' ? `<button class="btn small" onclick="goHome()">الرئيسية</button>` : ''}
+    ${state.view!=='collections' ? `<button class="btn small" onclick="goCollections()">الكوليكشنز</button>` : ''}
+    ${state.isAdmin ? `<span class="admin-pill">وضع الأدمن</span>` : ''}
+    <button class="btn small ${state.isAdmin?'danger':''}" onclick="toggleAdminLogin()">
+      ${state.isAdmin ? 'طلوع من الأدمن' : 'دخول كأدمن'}
+    </button>
+  `;
+}
+
+/* ================= RENDER: MAIN ================= */
+function render(){
+  renderHeader();
+  const app = document.getElementById('app');
+  if(state.view==='home') app.innerHTML = renderHome();
+  else if(state.view==='collections') app.innerHTML = renderCollectionsView();
+  else if(state.view==='collection') app.innerHTML = renderCollectionView();
+  renderModal();
+}
+
+function renderHome(){
+  const b = state.data.brand;
+  return `
+    <div class="hero">
+      <div class="hero-img-wrap">
+        ${b.heroImage ? `<img src="${escapeAttr(b.heroImage)}">` : `<div class="empty" style="border:none;">${state.isAdmin ? 'ضيف صورة رئيسية من زر التعديل تحت' : ''}</div>`}
+      </div>
+      <h1>${escapeHtml(b.name)}</h1>
+      <p>${escapeHtml(b.tagline)}</p>
+      <button class="btn filled" onclick="goCollections()">تصفح الكوليكشنز</button>
+      ${state.isAdmin ? `<button class="btn small" style="margin-top:14px;" onclick="openBrandEditor()">تعديل معلومات الصفحة الرئيسية</button>` : ''}
+    </div>
+  `;
+}
+
+function renderCollectionsView(){
+  const cols = state.data.collections;
+  let html = `<div class="section-head"><h2>الكوليكشنز</h2>
+    ${state.isAdmin ? `<button class="btn small" onclick="openCollectionEditor(null)">+ إضافة كوليكشن</button>` : ''}
+  </div>`;
+  if(cols.length===0){
+    html += `<div class="empty">ما في كوليكشنز لسا</div>`;
+  }else{
+    html += `<div class="grid">`;
+    cols.forEach(c=>{
+      const count = state.data.products.filter(p=>p.collectionId===c.id).length;
+      html += `
+        <div class="coll-card" style="position:relative;">
+          <div onclick="openCollection('${c.id}')">
+            <div class="thumb">${c.image ? `<img src="${escapeAttr(c.image)}">` : ''}</div>
+            <div class="cap"><h3>${escapeHtml(c.name)}</h3><div class="count">${count} موديل</div></div>
+          </div>
+          ${state.isAdmin ? `<button class="admin-edit-btn" onclick="event.stopPropagation();openCollectionEditor('${c.id}')">✎</button>` : ''}
+        </div>`;
+    });
+    html += `</div>`;
+  }
+  return html;
+}
+
+function renderCollectionView(){
+  const coll = state.data.collections.find(c=>c.id===state.currentCollectionId);
+  if(!coll) return `<div class="empty">الكوليكشن مش موجود</div>`;
+  const allProducts = state.data.products.filter(p=>p.collectionId===coll.id);
+  const categories = ['الكل', ...new Set(allProducts.map(p=>p.category).filter(Boolean))];
+  const shown = state.activeCategory==='الكل' ? allProducts : allProducts.filter(p=>p.category===state.activeCategory);
+
+  let html = `<div class="section-head"><h2>${escapeHtml(coll.name)}</h2>
+    ${state.isAdmin ? `<button class="btn small" onclick="openProductEditor(null,'${coll.id}')">+ إضافة موديل</button>` : ''}
+  </div>`;
+
+  html += `<div class="coll-layout">
+    <div class="sidebar">
+      ${categories.map(cat=>`
+        <button class="cat-btn ${state.activeCategory===cat?'active':''}" onclick="setCategory('${escapeAttr(cat)}')">${escapeHtml(cat)}</button>
+      `).join('')}
+    </div>
+    <div class="prod-grid">
+      ${shown.length===0 ? `<div class="empty">ما في موديلات بهاد التصنيف</div>` : shown.map(p=>renderProductCard(p)).join('')}
+    </div>
+  </div>`;
+  return html;
+}
+
+function setCategory(cat){ state.activeCategory=cat; render(); }
+
+function renderProductCard(p){
+  const img = p.images && p.images[0];
+  return `
+    <div class="prod-card" style="position:relative;">
+      <div onclick="openProduct('${p.id}')">
+        <div class="thumb">${img ? `<img src="${escapeAttr(img)}">` : ''}</div>
+        <span class="qty-tag">${p.quantity ?? 0} قطعة</span>
+        <div class="cap">
+          <h4>${escapeHtml(p.name)}</h4>
+          <div class="price-row">
+            ${p.discountPrice ? `<span class="old">$${p.price}</span><span class="now">$${p.discountPrice}</span>` : `<span class="now">$${p.price}</span>`}
+          </div>
+        </div>
+      </div>
+      ${state.isAdmin ? `<button class="admin-edit-btn" onclick="event.stopPropagation();openProductEditor('${p.id}','${p.collectionId}')">✎</button>` : ''}
+    </div>
+  `;
+}
+
+/* ================= MODAL: PRODUCT DETAIL ================= */
+let activeImageIndex = 0;
+
+function renderModal(){
+  const root = document.getElementById('modalRoot');
+  if(state.editingProductId!==undefined && state.editingProductId!==null && state.editingProductId!=='none'){
+    root.innerHTML = renderProductEditorModal();
+    return;
+  }
+  if(state.editingCollectionId!==undefined && state.editingCollectionId!==null && state.editingCollectionId!=='none'){
+    root.innerHTML = renderCollectionEditorModal();
+    return;
+  }
+  if(state.brandEditorOpen){
+    root.innerHTML = renderBrandEditorModal();
+    return;
+  }
+  if(!state.currentProductId){ root.innerHTML=''; return; }
+  const p = state.data.products.find(x=>x.id===state.currentProductId);
+  if(!p){ root.innerHTML=''; return; }
+  activeImageIndex = 0;
+  const mainImg = (p.images && p.images[0]) || '';
+
+  root.innerHTML = `
+    <div class="overlay" onclick="if(event.target===this)closeModal()">
+      <div class="modal">
+        <button class="modal-close" onclick="closeModal()">×</button>
+        <div class="pdp">
+          <div class="pdp-gallery">
+            <div class="main-img" id="pdpMainImg">${mainImg?`<img src="${escapeAttr(mainImg)}">`:''}</div>
+            <div class="thumb-row">
+              ${(p.images||[]).map((img,i)=>`<img src="${escapeAttr(img)}" class="${i===0?'active':''}" onclick="setPdpImage(this,'${escapeAttr(img)}')">`).join('')}
+            </div>
+          </div>
+          <div class="pdp-info">
+            <span class="cat-tag">${escapeHtml(p.category||'')}</span>
+            <h2>${escapeHtml(p.name)}</h2>
+            <div class="pdp-price">
+              ${p.discountPrice ? `<span class="old">$${p.price}</span><span class="now">$${p.discountPrice}</span>` : `<span class="now">$${p.price}</span>`}
+            </div>
+            <div class="pdp-row"><div class="label">القماش</div><div>${escapeHtml(p.fabric||'—')}</div></div>
+            <div class="pdp-row"><div class="label">الكمية المتاحة</div><div>${p.quantity ?? 0} قطعة</div></div>
+            <div class="pdp-row"><div class="label">المقاسات</div><div class="chip-row">${(p.sizes||[]).map(s=>`<span class="chip">${escapeHtml(s)}</span>`).join('') || '—'}</div></div>
+            <div class="pdp-row"><div class="label">الألوان المتاحة</div><div class="chip-row">${(p.colors||[]).map(c=>`<span class="chip color-chip">${escapeHtml(c)}</span>`).join('') || '—'}</div></div>
+            ${state.isAdmin ? `<button class="btn small" style="margin-top:16px;" onclick="closeModal();openProductEditor('${p.id}','${p.collectionId}')">تعديل هاد الموديل</button>` : ''}
+          </div>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function setPdpImage(el, src){
+  document.getElementById('pdpMainImg').innerHTML = `<img src="${escapeAttr(src)}">`;
+  document.querySelectorAll('.thumb-row img').forEach(i=>i.classList.remove('active'));
+  el.classList.add('active');
+}
+
+/* ================= ADMIN: BRAND EDITOR ================= */
+function openBrandEditor(){ state.brandEditorOpen=true; renderModal(); }
+function renderBrandEditorModal(){
+  const b = state.data.brand;
+  return `
+    <div class="overlay" onclick="if(event.target===this){state.brandEditorOpen=false;renderModal();}">
+      <div class="modal" style="max-width:520px;">
+        <button class="modal-close" onclick="state.brandEditorOpen=false;renderModal();">×</button>
+        <h3 class="serif" style="font-size:24px;margin-top:0;">تعديل الصفحة الرئيسية</h3>
+        <div class="admin-form">
+          <div class="full"><label>اسم البراند</label><input id="be_name" value="${escapeAttr(b.name)}"></div>
+          <div class="full"><label>رابط اللوغو (صورة)</label><input id="be_logo" value="${escapeAttr(b.logo)}" placeholder="https://..."></div>
+          <div class="full"><label>رابط الصورة الرئيسية (Hero)</label><input id="be_hero" value="${escapeAttr(b.heroImage)}" placeholder="https://..."></div>
+          <div class="full"><label>وصف قصير</label><textarea id="be_tag">${escapeHtml(b.tagline)}</textarea></div>
+        </div>
+        <div style="display:flex;gap:10px;margin-top:18px;">
+          <button class="btn filled" onclick="saveBrandEditor()">حفظ</button>
+          <button class="btn small" onclick="state.brandEditorOpen=false;renderModal();">إلغاء</button>
+        </div>
+      </div>
+    </div>
+  `;
+}
+async function saveBrandEditor(){
+  state.data.brand.name = document.getElementById('be_name').value.trim() || 'البراند';
+  state.data.brand.logo = document.getElementById('be_logo').value.trim();
+  state.data.brand.heroImage = document.getElementById('be_hero').value.trim();
+  state.data.brand.tagline = document.getElementById('be_tag').value.trim();
+  state.brandEditorOpen=false;
+  await saveData();
+  render();
+}
+
+/* ================= ADMIN: COLLECTION EDITOR ================= */
+function openCollectionEditor(id){ state.editingCollectionId = id || 'new'; renderModal(); }
+function renderCollectionEditorModal(){
+  const isNew = state.editingCollectionId==='new';
+  const c = isNew ? {name:'',image:''} : state.data.collections.find(x=>x.id===state.editingCollectionId);
+  return `
+    <div class="overlay" onclick="if(event.target===this)closeModal()">
+      <div class="modal" style="max-width:480px;">
+        <button class="modal-close" onclick="closeModal()">×</button>
+        <h3 class="serif" style="font-size:24px;margin-top:0;">${isNew?'إضافة كوليكشن':'تعديل الكوليكشن'}</h3>
+        <div class="admin-form">
+          <div class="full"><label>اسم الكوليكشن</label><input id="ce_name" value="${escapeAttr(c.name)}"></div>
+          <div class="full"><label>رابط صورة الغلاف</label><input id="ce_image" value="${escapeAttr(c.image)}" placeholder="https://..."></div>
+        </div>
+        <div style="display:flex;gap:10px;margin-top:18px;justify-content:space-between;">
+          <div style="display:flex;gap:10px;">
+            <button class="btn filled" onclick="saveCollectionEditor('${isNew?'new':c.id}')">حفظ</button>
+            <button class="btn small" onclick="closeModal()">إلغاء</button>
+          </div>
+          ${!isNew ? `<button class="btn danger small" onclick="deleteCollection('${c.id}')">حذف الكوليكشن</button>` : ''}
+        </div>
+      </div>
+    </div>
+  `;
+}
+async function saveCollectionEditor(idOrNew){
+  const name = document.getElementById('ce_name').value.trim();
+  const image = document.getElementById('ce_image').value.trim();
+  if(!name){ toast('لازم تحط اسم'); return; }
+  if(idOrNew==='new'){
+    state.data.collections.push({id:uid('c'), name, image});
+  }else{
+    const c = state.data.collections.find(x=>x.id===idOrNew);
+    c.name=name; c.image=image;
+  }
+  state.editingCollectionId=null;
+  await saveData();
+  render();
+}
+async function deleteCollection(id){
+  if(!confirm('حذف الكوليكشن وكل موديلاته؟')) return;
+  state.data.collections = state.data.collections.filter(c=>c.id!==id);
+  state.data.products = state.data.products.filter(p=>p.collectionId!==id);
+  state.editingCollectionId=null;
+  if(state.currentCollectionId===id){ state.view='collections'; }
+  await saveData();
+  render();
+}
+
+/* ================= ADMIN: PRODUCT EDITOR ================= */
+let editorSizes = [];
+let editorColors = [];
+let editorImages = [];
+
+function openProductEditor(id, collectionId){
+  state.editingProductId = id || 'new';
+  state.editingProductCollectionId = collectionId;
+  if(id){
+    const p = state.data.products.find(x=>x.id===id);
+    editorSizes = [...(p.sizes||[])];
+    editorColors = [...(p.colors||[])];
+    editorImages = [...(p.images||[])];
+  }else{
+    editorSizes = []; editorColors = []; editorImages = [];
+  }
+  renderModal();
+}
+
+function renderProductEditorModal(){
+  const isNew = state.editingProductId==='new';
+  const p = isNew ? {name:'',category:'',fabric:'',price:'',discountPrice:'',quantity:''} : state.data.products.find(x=>x.id===state.editingProductId);
+  const collOptions = state.data.collections.map(c=>`<option value="${c.id}" ${c.id===(isNew?state.editingProductCollectionId:p.collectionId)?'selected':''}>${escapeHtml(c.name)}</option>`).join('');
+
+  return `
+    <div class="overlay" onclick="if(event.target===this)closeModal()">
+      <div class="modal">
+        <button class="modal-close" onclick="closeModal()">×</button>
+        <h3 class="serif" style="font-size:24px;margin-top:0;">${isNew?'إضافة موديل':'تعديل الموديل'}</h3>
+        <div class="admin-form">
+          <div><label>الكوليكشن</label><select id="pe_coll">${collOptions}</select></div>
+          <div><label>اسم/رقم الموديل</label><input id="pe_name" value="${escapeAttr(p.name)}"></div>
+          <div><label>التصنيف (مثلاً: جاكيت، بنطلون)</label><input id="pe_cat" value="${escapeAttr(p.category)}"></div>
+          <div><label>الكمية المتوفرة</label><input id="pe_qty" type="number" value="${p.quantity ?? ''}"></div>
+          <div><label>السعر</label><input id="pe_price" type="number" value="${p.price ?? ''}"></div>
+          <div><label>السعر بعد الخصم (اختياري)</label><input id="pe_discount" type="number" value="${p.discountPrice ?? ''}"></div>
+          <div class="full"><label>القماش</label><textarea id="pe_fabric">${escapeHtml(p.fabric||'')}</textarea></div>
+
+          <div class="full">
+            <label>روابط الصور (وحدة بكل سطر)</label>
+            <textarea id="pe_images" placeholder="https://...&#10;https://...">${editorImages.join('\n')}</textarea>
+            <div class="field-note">حط رابط صورة بكل سطر. أول صورة بتصير الصورة الرئيسية.</div>
+          </div>
+
+          <div class="full">
+            <label>المقاسات</label>
+            <div class="chip-row" id="pe_sizes_chips">${editorSizes.map((s,i)=>`<span class="chip remove" onclick="removeChip('size',${i})">${escapeHtml(s)}</span>`).join('')}</div>
+            <div style="display:flex;gap:8px;margin-top:8px;">
+              <input id="pe_size_input" placeholder="مثلاً M" style="flex:1;">
+              <button class="btn small" onclick="addChip('size')">إضافة</button>
+            </div>
+          </div>
+
+          <div class="full">
+            <label>الألوان المتاحة</label>
+            <div class="chip-row" id="pe_colors_chips">${editorColors.map((c,i)=>`<span class="chip remove" onclick="removeChip('color',${i})">${escapeHtml(c)}</span>`).join('')}</div>
+            <div style="display:flex;gap:8px;margin-top:8px;">
+              <input id="pe_color_input" placeholder="مثلاً أسود">
+              <button class="btn small" onclick="addChip('color')">إضافة</button>
+            </div>
+          </div>
+        </div>
+        <div style="display:flex;gap:10px;margin-top:20px;justify-content:space-between;">
+          <div style="display:flex;gap:10px;">
+            <button class="btn filled" onclick="saveProductEditor('${isNew?'new':p.id}')">حفظ</button>
+            <button class="btn small" onclick="closeModal()">إلغاء</button>
+          </div>
+          ${!isNew ? `<button class="btn danger small" onclick="deleteProduct('${p.id}')">حذف الموديل</button>` : ''}
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function addChip(type){
+  const inputId = type==='size' ? 'pe_size_input' : 'pe_color_input';
+  const input = document.getElementById(inputId);
+  const val = input.value.trim();
+  if(!val) return;
+  if(type==='size') editorSizes.push(val); else editorColors.push(val);
+  input.value='';
+  refreshChipRows();
+}
+function removeChip(type,index){
+  if(type==='size') editorSizes.splice(index,1); else editorColors.splice(index,1);
+  refreshChipRows();
+}
+function refreshChipRows(){
+  document.getElementById('pe_sizes_chips').innerHTML = editorSizes.map((s,i)=>`<span class="chip remove" onclick="removeChip('size',${i})">${escapeHtml(s)}</span>`).join('');
+  document.getElementById('pe_colors_chips').innerHTML = editorColors.map((c,i)=>`<span class="chip remove" onclick="removeChip('color',${i})">${escapeHtml(c)}</span>`).join('');
+}
+
+async function saveProductEditor(idOrNew){
+  const name = document.getElementById('pe_name').value.trim();
+  if(!name){ toast('لازم تحط اسم للموديل'); return; }
+  const collectionId = document.getElementById('pe_coll').value;
+  const category = document.getElementById('pe_cat').value.trim();
+  const fabric = document.getElementById('pe_fabric').value.trim();
+  const price = parseFloat(document.getElementById('pe_price').value) || 0;
+  const discountRaw = document.getElementById('pe_discount').value;
+  const discountPrice = discountRaw ? parseFloat(discountRaw) : null;
+  const quantity = parseInt(document.getElementById('pe_qty').value) || 0;
+  const images = document.getElementById('pe_images').value.split('\n').map(s=>s.trim()).filter(Boolean);
+
+  const payload = { name, collectionId, category, fabric, price, discountPrice, quantity, images, sizes:[...editorSizes], colors:[...editorColors] };
+
+  if(idOrNew==='new'){
+    state.data.products.push({ id: uid('p'), ...payload });
+  }else{
+    const p = state.data.products.find(x=>x.id===idOrNew);
+    Object.assign(p, payload);
+  }
+  state.editingProductId=null;
+  await saveData();
+  render();
+}
+async function deleteProduct(id){
+  if(!confirm('حذف هاد الموديل؟')) return;
+  state.data.products = state.data.products.filter(p=>p.id!==id);
+  state.editingProductId=null;
+  await saveData();
+  render();
+}
+
+/* ================= UTIL ================= */
+function escapeHtml(str){
+  if(str===undefined || str===null) return '';
+  return String(str).replace(/[&<>"']/g, m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+}
+function escapeAttr(str){ return escapeHtml(str); }
+
+/* ================= INIT ================= */
+loadData();
+</script>
+</body>
+</html>
